@@ -171,7 +171,18 @@ export default function PatientDetailScreen() {
             data={cases}
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
-              <CaseRow cas={item} onPress={() => {}} />
+              <CaseRow
+                cas={item}
+                onPress={() =>
+                  router.push({
+                    pathname: '/(tabs)/more/cases/[patientId]/[caseId]' as any,
+                    params: {
+                      patientId: id.toString(),
+                      caseId: item.id.toString(),
+                    },
+                  })
+                }
+              />
             )}
           />
         )}

@@ -110,6 +110,7 @@
 | Clinical Tips          | `(tabs)/more/clinical-tips/`                 | Complete                  |
 | Cases (patient list)   | `(tabs)/more/cases/`                         | Complete                  |
 | Patient detail + cases | `(tabs)/more/cases/[patientId]`              | Complete                  |
+| Case detail            | `(tabs)/more/cases/[patientId]/[caseId]`     | Complete                  |
 | Bookmarks              | `(tabs)/more/bookmarks/`                     | Complete                  |
 | Settings               | `(tabs)/more/settings/`                      | Complete                  |
 
@@ -135,6 +136,9 @@
 16. Reckeweg Tab — Remedy list with inline search → detail screen with full data + ingredients list
 17. Remedy Relationships — 280 entries browsable with search + relationship type filter pills
 18. Clinical Tips — 707 entries browsable with search, accessible from More tab
+19. Case Detail screen — view/edit complaint, history, observations, analysis, status + add prescriptions and follow-ups
+20. FontSize context — preference propagated from Settings to MM detail and Keynotes reading screens
+21. Cross-references — tap remedy abbr in Keynotes, Relationships, and Reckeweg ingredients to open MM detail
 
 ---
 
@@ -146,9 +150,9 @@
   - ~~Add Clinical Tips browsing screen~~ ✓
 
 - Medium priority
-  - Link remedy names to full Materia Medica entries (cross-reference)
-  - Implement case detail view for viewing/editing history and prescriptions
-  - Add global font-size preference and propagate to reader screens
+  - ~~Link remedy names to full Materia Medica entries (cross-reference)~~ ✓
+  - ~~Implement case detail view for viewing/editing history and prescriptions~~ ✓
+  - ~~Add global font-size preference and propagate to reader screens~~ ✓
 
 - Low priority
   - Add component theme support (dark mode polish)
@@ -165,9 +169,9 @@
 
 ### Medium Priority — Features
 
-- [ ] **Cross-referencing** — Tap any remedy name to jump to its full MM entry
-- [ ] **Case detail screen** — `cases/[patientId]/[caseId]` to view/edit history, prescriptions, follow-ups
-- [ ] **Font size context** — Store preference propagation to reading screens
+- [x] **Cross-referencing** — Tap remedy abbr in Keynotes, Relationships, and Reckeweg ingredient list to open MM detail.
+- [x] **Case detail screen** — `cases/[patientId]/[caseId]` — view/edit all case fields, add prescriptions, add follow-ups, delete case.
+- [x] **Font size context** — `FontSizeProvider` wraps the app; MM detail and Keynotes text scales with the setting.
 
 ### Low Priority — Polish
 

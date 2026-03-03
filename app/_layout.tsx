@@ -7,6 +7,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
 import { DatabaseProvider } from '@/src/db/providers';
+import { FontSizeProvider } from '@/src/hooks/useFontSize';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -44,11 +45,13 @@ function RootLayoutNav() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <DatabaseProvider>
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="search" options={{ presentation: 'modal', title: 'Search' }} />
-          <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-        </Stack>
+        <FontSizeProvider>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="search" options={{ presentation: 'modal', title: 'Search' }} />
+            <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+          </Stack>
+        </FontSizeProvider>
       </DatabaseProvider>
     </ThemeProvider>
   );

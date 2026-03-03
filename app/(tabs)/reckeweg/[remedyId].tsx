@@ -5,8 +5,9 @@ import {
   StyleSheet,
   ScrollView,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { colors } from '@/src/theme/colors';
 import { useReferenceDB } from '@/src/db/providers';
 import type { ReckewegRemedy, ReckewegIngredient } from '@/src/db/types';
@@ -30,6 +31,7 @@ function Section({
 export default function ReckewegDetailScreen() {
   const { remedyId } = useLocalSearchParams<{ remedyId: string }>();
   const db = useReferenceDB();
+  const router = useRouter();
   const [remedy, setRemedy] = useState<ReckewegRemedy | null>(null);
   const [ingredients, setIngredients] = useState<ReckewegIngredient[]>([]);
   const [loading, setLoading] = useState(true);
@@ -99,17 +101,36 @@ export default function ReckewegDetailScreen() {
                   Ingredients ({ingredients.length})
                 </Text>
                 <View style={styles.ingredientsBox}>
-                  {ingredients.map((ing, idx) => (
-                    <View key={ing.id} style={styles.ingredientRow}>
-                      <Text style={styles.ingredientName}>
+                  {ingredients.map((ing) => (
+                    <Pressable
+                      key={ing.id}
+                      style={styles.ingredientRow}
+                      onPress={
+                        ing.remedy_id
+                          ? () =>
+                              router.push(
+                                `/(tabs)/materia-medica/remedy/${ing.remedy_id}` as any
+                              )
+                          : undefined
+                      }
+                    >
+                      <Text
+                        style={[
+                          styles.ingredientName,
+                          ing.remedy_id ? styles.ingredientLinked : null,
+                        ]}
+                      >
                         {ing.ingredient_name}
+                        {ing.remedy_id ? (
+                          <Text style={styles.linkHint}> ↗</Text>
+                        ) : null}
                       </Text>
                       {ing.potency ? (
                         <View style={styles.potencyBadge}>
                           <Text style={styles.potencyText}>{ing.potency}</Text>
                         </View>
                       ) : null}
-                    </View>
+                    </Pressable>
                   ))}
                 </View>
               </View>
@@ -201,6 +222,13 @@ const styles = StyleSheet.create({
     color: colors.gray[800],
     flex: 1,
     lineHeight: 20,
+  },
+  ingredientLinked: {
+    color: colors.primary[700],
+  },
+  linkHint: {
+    fontSize: 12,
+    color: colors.primary[500],
   },
   potencyBadge: {
     backgroundColor: colors.primary[50],

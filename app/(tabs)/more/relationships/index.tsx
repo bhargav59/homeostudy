@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/src/theme/colors';
 import { useReferenceDB } from '@/src/db/providers';
@@ -82,17 +82,35 @@ const MemoRow = React.memo(function RelRow({
 }: {
   item: RelationshipRow;
 }) {
+  const router = useRouter();
+
   return (
     <View style={styles.row}>
       <View style={styles.rowTop}>
-        <Text style={styles.remedyAbbr}>{item.remedy_abbr}</Text>
+        <Pressable
+          onPress={() =>
+            router.push(
+              `/(tabs)/materia-medica/remedy/${item.remedy_id}` as any
+            )
+          }
+        >
+          <Text style={styles.remedyAbbr}>{item.remedy_abbr}</Text>
+        </Pressable>
         <Ionicons
           name="arrow-forward"
           size={14}
           color={colors.gray[400]}
           style={styles.arrow}
         />
-        <Text style={styles.relatedAbbr}>{item.related_abbr}</Text>
+        <Pressable
+          onPress={() =>
+            router.push(
+              `/(tabs)/materia-medica/remedy/${item.related_id}` as any
+            )
+          }
+        >
+          <Text style={styles.relatedAbbr}>{item.related_abbr}</Text>
+        </Pressable>
         <View style={styles.badgeWrap}>
           <TypeBadge type={item.relationship} />
         </View>

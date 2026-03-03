@@ -7,10 +7,11 @@ import {
   Pressable,
 } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { colors } from '@/src/theme/colors';
 import { SearchBar } from '@/src/components/ui/SearchBar';
 import { useReferenceDB } from '@/src/db/providers';
+import { useFontSize } from '@/src/hooks/useFontSize';
 import {
   getAllKeynotes,
   searchKeynotes,
@@ -20,12 +21,22 @@ import type { Keynote } from '@/src/db/types';
 type KeynoteRow = Keynote & { remedy_name: string; remedy_abbr: string };
 
 const KeynoteItem = React.memo(function KeynoteItem({ item }: { item: KeynoteRow }) {
+  const router = useRouter();
+  const { fontSize, lineHeight } = useFontSize();
+
   return (
     <View style={styles.item}>
       <View style={styles.itemHeader}>
-        <View style={styles.abbrBadge}>
+        <Pressable
+          style={styles.abbrBadge}
+          onPress={() =>
+            router.push(
+              `/(tabs)/materia-medica/remedy/${item.remedy_id}` as any
+            )
+          }
+        >
           <Text style={styles.abbrText}>{item.remedy_abbr}</Text>
-        </View>
+        </Pressable>
         <Text style={styles.remedyName} numberOfLines={1}>
           {item.remedy_name}
         </Text>
@@ -35,7 +46,9 @@ const KeynoteItem = React.memo(function KeynoteItem({ item }: { item: KeynoteRow
           </View>
         ) : null}
       </View>
-      <Text style={styles.keynoteText}>{item.keynote_text}</Text>
+      <Text style={[styles.keynoteText, { fontSize, lineHeight }]}>
+        {item.keynote_text}
+      </Text>
     </View>
   );
 });
@@ -182,8 +195,6 @@ const styles = StyleSheet.create({
   },
   categoryText: { fontSize: 10, color: colors.gray[500] },
   keynoteText: {
-    fontSize: 14,
     color: colors.gray[700],
-    lineHeight: 20,
   },
 });

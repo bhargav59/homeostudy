@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -10,15 +10,26 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { colors } from '@/src/theme/colors';
 import { useRemedy } from '@/src/hooks/useRemedies';
 import { useRemedySections } from '@/src/hooks/useMateriaMedica';
+import { useFontSize } from '@/src/hooks/useFontSize';
 import type { MMSection } from '@/src/db/types';
 
 const BOERICKE_BOOK_ID = 1; // Boericke's MM is book ID 1
 
-function SectionCard({ section }: { section: MMSection }) {
+function SectionCard({
+  section,
+  fontSize,
+  lineHeight,
+}: {
+  section: MMSection;
+  fontSize: number;
+  lineHeight: number;
+}) {
   return (
     <View style={styles.sectionCard}>
       <Text style={styles.sectionTitle}>{section.section_name}</Text>
-      <Text style={styles.sectionContent}>{section.content}</Text>
+      <Text style={[styles.sectionContent, { fontSize, lineHeight }]}>
+        {section.content}
+      </Text>
     </View>
   );
 }
@@ -32,6 +43,7 @@ export default function RemedyDetailScreen() {
     BOERICKE_BOOK_ID,
     id
   );
+  const { fontSize, lineHeight } = useFontSize();
 
   const loading = remedyLoading || sectionsLoading;
 
@@ -83,7 +95,12 @@ export default function RemedyDetailScreen() {
         {/* Sections */}
         {sections.length > 0 ? (
           sections.map((section) => (
-            <SectionCard key={section.id} section={section} />
+            <SectionCard
+              key={section.id}
+              section={section}
+              fontSize={fontSize}
+              lineHeight={lineHeight}
+            />
           ))
         ) : (
           <View style={styles.noContent}>
@@ -172,9 +189,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   sectionContent: {
-    fontSize: 15,
     color: colors.gray[800],
-    lineHeight: 22,
   },
   noContent: {
     padding: 32,
