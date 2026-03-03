@@ -59,6 +59,12 @@ export default function MoreScreen() {
           subtitle="Complementary, inimical, antidotes"
           onPress={() => router.push('/(tabs)/more/relationships' as any)}
         />
+        <MenuItem
+          icon="bulb-outline"
+          title="Clinical Tips"
+          subtitle="707 clinical tips from Boericke"
+          onPress={() => router.push('/(tabs)/more/clinical-tips' as any)}
+        />
         <View style={styles.divider} />
         <MenuItem
           icon="folder-outline"

@@ -14,13 +14,13 @@
 
 ## Tab Structure (5 tabs)
 
-| Tab            | Status       | Screen(s)                                                                               |
-| -------------- | ------------ | --------------------------------------------------------------------------------------- |
-| Materia Medica | **COMPLETE** | List of books/remedies → Remedy detail with collapsible sections                        |
-| Repertory      | **COMPLETE** | Chapter list → Rubric tree → Rubric detail with graded remedies                         |
-| Repertorize    | **COMPLETE** | Session list → Session detail (method selector, rubric picker, scoring engine, results) |
-| Reckeweg       | **DATA READY** | Data imported (89 remedies, 840 ingredients) — UI needs building                     |
-| More           | **COMPLETE** | Keynotes · Tissue Salts · Bach Flowers · Relationships · Cases · Bookmarks · Settings   |
+| Tab            | Status         | Screen(s)                                                                               |
+| -------------- | -------------- | --------------------------------------------------------------------------------------- |
+| Materia Medica | **COMPLETE**   | List of books/remedies → Remedy detail with collapsible sections                        |
+| Repertory      | **COMPLETE**   | Chapter list → Rubric tree → Rubric detail with graded remedies                         |
+| Repertorize    | **COMPLETE**   | Session list → Session detail (method selector, rubric picker, scoring engine, results) |
+| Reckeweg       | **COMPLETE**   | Remedy list with search → Remedy detail with ingredients                                |
+| More           | **COMPLETE**   | Keynotes · Tissue Salts · Bach Flowers · Relationships · Clinical Tips · Cases · Bookmarks · Settings |
 
 ---
 
@@ -28,41 +28,41 @@
 
 ### Tables with Data
 
-| Table                  | Rows    | Description                                                     |
-| ---------------------- | ------- | --------------------------------------------------------------- |
-| `remedies`             | 2,809   | Remedy master list (abbr, name, common_name, kingdom, miasm)    |
-| `authors`              | 3       | Boericke, Kent, Clarke                                          |
-| `mm_books`             | 2       | Boericke's MM, Clarke's Dictionary                              |
-| `mm_entries`           | 1,698   | Full-text entries per remedy per book                           |
-| `mm_sections`          | 3,355   | Structured sections (Mind, Head, Stomach, etc.)                 |
-| `keynotes`             | 1,376   | Key symptoms extracted from Boericke                            |
-| `repertories`          | 1       | Repertorium Publicum (GPL v3, from oorep)                       |
-| `rep_chapters`         | 41      | Repertory chapters (Abdomen, Back, Chest, Mind, etc.)           |
-| `rep_rubrics`          | 74,667  | Full repertory rubrics with hierarchy                           |
-| `rep_rubric_remedies`  | 735,473 | Rubric-remedy grades (1-4 weight)                               |
-| `remedy_relationships` | 280     | Complementary, antidoted_by, compare, etc.                      |
-| `reckeweg_remedies`    | 89      | Dr. Reckeweg R1-R89 complex remedies                            |
-| `reckeweg_ingredients` | 840     | Ingredient + potency per Reckeweg remedy                        |
-| `clinical_tips`        | 707     | Clinical tips per remedy (symptoms, modalities, mind)           |
-| `tissue_salts`         | 12      | Schussler Biochemic Tissue Salts                                |
-| `bach_flowers`         | 38      | Bach Flower Remedies                                            |
-| `mm_entries_fts`       | FTS5    | Full-text search on mm_entries.content                          |
-| `keynotes_fts`         | FTS5    | Full-text search on keynotes.keynote_text                       |
-| `rep_rubrics_fts`      | FTS5    | Full-text search on rubric names + full paths (74,667 entries)  |
+| Table                  | Rows    | Description                                                    |
+| ---------------------- | ------- | -------------------------------------------------------------- |
+| `remedies`             | 2,809   | Remedy master list (abbr, name, common_name, kingdom, miasm)   |
+| `authors`              | 3       | Boericke, Kent, Clarke                                         |
+| `mm_books`             | 2       | Boericke's MM, Clarke's Dictionary                             |
+| `mm_entries`           | 1,698   | Full-text entries per remedy per book                          |
+| `mm_sections`          | 3,355   | Structured sections (Mind, Head, Stomach, etc.)                |
+| `keynotes`             | 1,376   | Key symptoms extracted from Boericke                           |
+| `repertories`          | 1       | Repertorium Publicum (GPL v3, from oorep)                      |
+| `rep_chapters`         | 41      | Repertory chapters (Abdomen, Back, Chest, Mind, etc.)          |
+| `rep_rubrics`          | 74,667  | Full repertory rubrics with hierarchy                          |
+| `rep_rubric_remedies`  | 735,473 | Rubric-remedy grades (1-4 weight)                              |
+| `remedy_relationships` | 280     | Complementary, antidoted_by, compare, etc.                     |
+| `reckeweg_remedies`    | 89      | Dr. Reckeweg R1-R89 complex remedies                           |
+| `reckeweg_ingredients` | 840     | Ingredient + potency per Reckeweg remedy                       |
+| `clinical_tips`        | 707     | Clinical tips per remedy (symptoms, modalities, mind)          |
+| `tissue_salts`         | 12      | Schussler Biochemic Tissue Salts                               |
+| `bach_flowers`         | 38      | Bach Flower Remedies                                           |
+| `mm_entries_fts`       | FTS5    | Full-text search on mm_entries.content                         |
+| `keynotes_fts`         | FTS5    | Full-text search on keynotes.keynote_text                      |
+| `rep_rubrics_fts`      | FTS5    | Full-text search on rubric names + full paths (74,667 entries) |
 
 ---
 
 ## Data Sources
 
-| Source | License | Data |
-| --- | --- | --- |
-| Boericke's Materia Medica (1927) | Public domain | 688 MM entries, keynotes |
-| Clarke's Dictionary (1902) | Public domain | 1,010 MM entries |
-| Repertorium Publicum (oorep) | GPL v3 | 74,667 rubrics, 735,473 grades |
-| Schussler (1873) | Public domain | 12 tissue salts |
-| Bach (1936) | Public domain | 38 flower remedies |
-| Reckeweg data | Compiled from public sources | 89 remedies, 840 ingredients |
-| Clinical tips | Compiled from Boericke | 707 entries |
+| Source                           | License                      | Data                           |
+| -------------------------------- | ---------------------------- | ------------------------------ |
+| Boericke's Materia Medica (1927) | Public domain                | 688 MM entries, keynotes       |
+| Clarke's Dictionary (1902)       | Public domain                | 1,010 MM entries               |
+| Repertorium Publicum (oorep)     | GPL v3                       | 74,667 rubrics, 735,473 grades |
+| Schussler (1873)                 | Public domain                | 12 tissue salts                |
+| Bach (1936)                      | Public domain                | 38 flower remedies             |
+| Reckeweg data                    | Compiled from public sources | 89 remedies, 840 ingredients   |
+| Clinical tips                    | Compiled from Boericke       | 707 entries                    |
 
 ---
 
@@ -91,25 +91,27 @@
 
 ### Screens (`app/`)
 
-| Screen | Route | Status |
-| --- | --- | --- |
-| MM Book + Remedy list | `(tabs)/materia-medica/` | Complete |
-| Remedy detail | `(tabs)/materia-medica/remedy/[remedyId]` | Complete |
-| Repertory chapter list | `(tabs)/repertory/` | Complete |
-| Rubric tree | `(tabs)/repertory/chapter/[chapterId]` | Complete |
-| Rubric detail | `(tabs)/repertory/rubric/[rubricId]` | Complete |
-| Session list | `(tabs)/repertorization/` | Complete |
-| Session detail | `(tabs)/repertorization/session/[sessionId]` | Complete |
-| Reckeweg | `(tabs)/reckeweg/` | Placeholder (data ready) |
-| More menu | `(tabs)/more/` | Complete |
-| Keynotes | `(tabs)/more/keynotes/` | Complete |
-| Tissue Salts | `(tabs)/more/tissue-salts/` | Complete |
-| Bach Flowers | `(tabs)/more/bach-flowers/` | Complete |
-| Remedy Relationships | `(tabs)/more/relationships/` | Placeholder (280 entries) |
-| Cases (patient list) | `(tabs)/more/cases/` | Complete |
-| Patient detail + cases | `(tabs)/more/cases/[patientId]` | Complete |
-| Bookmarks | `(tabs)/more/bookmarks/` | Complete |
-| Settings | `(tabs)/more/settings/` | Complete |
+| Screen                 | Route                                        | Status                    |
+| ---------------------- | -------------------------------------------- | ------------------------- |
+| MM Book + Remedy list  | `(tabs)/materia-medica/`                     | Complete                  |
+| Remedy detail          | `(tabs)/materia-medica/remedy/[remedyId]`    | Complete                  |
+| Repertory chapter list | `(tabs)/repertory/`                          | Complete                  |
+| Rubric tree            | `(tabs)/repertory/chapter/[chapterId]`       | Complete                  |
+| Rubric detail          | `(tabs)/repertory/rubric/[rubricId]`         | Complete                  |
+| Session list           | `(tabs)/repertorization/`                    | Complete                  |
+| Session detail         | `(tabs)/repertorization/session/[sessionId]` | Complete                  |
+| Reckeweg               | `(tabs)/reckeweg/`                           | Complete                  |
+| Reckeweg detail        | `(tabs)/reckeweg/[remedyId]`                 | Complete                  |
+| More menu              | `(tabs)/more/`                               | Complete                  |
+| Keynotes               | `(tabs)/more/keynotes/`                      | Complete                  |
+| Tissue Salts           | `(tabs)/more/tissue-salts/`                  | Complete                  |
+| Bach Flowers           | `(tabs)/more/bach-flowers/`                  | Complete                  |
+| Remedy Relationships   | `(tabs)/more/relationships/`                 | Complete                  |
+| Clinical Tips          | `(tabs)/more/clinical-tips/`                 | Complete                  |
+| Cases (patient list)   | `(tabs)/more/cases/`                         | Complete                  |
+| Patient detail + cases | `(tabs)/more/cases/[patientId]`              | Complete                  |
+| Bookmarks              | `(tabs)/more/bookmarks/`                     | Complete                  |
+| Settings               | `(tabs)/more/settings/`                      | Complete                  |
 
 ---
 
@@ -130,16 +132,36 @@
 13. Cases — patient management with case records
 14. Bookmarks + Settings screens
 15. Zero TypeScript errors
+16. Reckeweg Tab — Remedy list with inline search → detail screen with full data + ingredients list
+17. Remedy Relationships — 280 entries browsable with search + relationship type filter pills
+18. Clinical Tips — 707 entries browsable with search, accessible from More tab
 
 ---
+
+### Action items (small, actionable)
+
+- High priority
+  - ~~Build Reckeweg browsing screens (remedy list → detail → ingredients)~~ ✓
+  - ~~Create Remedy Relationships UI with search and filters~~ ✓
+  - ~~Add Clinical Tips browsing screen~~ ✓
+
+- Medium priority
+  - Link remedy names to full Materia Medica entries (cross-reference)
+  - Implement case detail view for viewing/editing history and prescriptions
+  - Add global font-size preference and propagate to reader screens
+
+- Low priority
+  - Add component theme support (dark mode polish)
+  - Implement export/share for repertorization results (PDF/text)
+  - Build UI for user notes (Note table already in schema)
 
 ## What Needs To Be Done
 
 ### High Priority — Features
 
-- [ ] **Reckeweg Tab UI** — Data is in DB (89 remedies, 840 ingredients). Build the browsing UI.
-- [ ] **Remedy Relationships UI** — 280 entries imported. Build browsing + search screen.
-- [ ] **Clinical Tips screen** — 707 entries imported. Add a tips browsing screen in More tab.
+- [x] **Reckeweg Tab UI** — Remedy list with search + detail screen with ingredients. Complete.
+- [x] **Remedy Relationships UI** — 280 entries with search + type filter. Complete.
+- [x] **Clinical Tips screen** — 707 entries with search, added to More tab. Complete.
 
 ### Medium Priority — Features
 

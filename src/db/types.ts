@@ -120,6 +120,15 @@ export interface ReckewegIngredient {
   sort_order: number;
 }
 
+export interface ClinicalTip {
+  id: number;
+  remedy_id: number;
+  condition: string | null;
+  tip_text: string;
+  source: string | null;
+  sort_order: number;
+}
+
 export interface TissueSalt {
   id: number;
   number: number;
