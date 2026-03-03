@@ -117,6 +117,57 @@ export async function searchMMEntries(
 }
 
 /**
+ * Get keynotes for a specific remedy, ordered by sort_order.
+ */
+export async function getKeynotesForRemedy(
+  db: SQLiteDatabase,
+  remedyId: number
+): Promise<import('../types').Keynote[]> {
+  return db.getAllAsync(
+    'SELECT * FROM keynotes WHERE remedy_id = ? ORDER BY sort_order ASC',
+    [remedyId]
+  );
+}
+
+/**
+ * Get keynotes with remedy name, paginated.
+ */
+export async function getAllKeynotes(
+  db: SQLiteDatabase,
+  limit: number = 100,
+  offset: number = 0
+): Promise<(import('../types').Keynote & { remedy_name: string; remedy_abbr: string })[]> {
+  return db.getAllAsync(
+    `SELECT k.*, r.name as remedy_name, r.abbr as remedy_abbr
+     FROM keynotes k
+     JOIN remedies r ON r.id = k.remedy_id
+     ORDER BY r.name ASC, k.sort_order ASC
+     LIMIT ? OFFSET ?`,
+    [limit, offset]
+  );
+}
+
+/**
+ * Search keynotes using FTS5.
+ */
+export async function searchKeynotes(
+  db: SQLiteDatabase,
+  query: string,
+  limit: number = 50
+): Promise<(import('../types').Keynote & { remedy_name: string; remedy_abbr: string; rank: number })[]> {
+  return db.getAllAsync(
+    `SELECT k.*, r.name as remedy_name, r.abbr as remedy_abbr, fts.rank
+     FROM keynotes_fts fts
+     JOIN keynotes k ON k.id = fts.rowid
+     JOIN remedies r ON r.id = k.remedy_id
+     WHERE keynotes_fts MATCH ?
+     ORDER BY fts.rank
+     LIMIT ?`,
+    [query, limit]
+  );
+}
+
+/**
  * Get list of remedies that have entries in a specific book.
  */
 export async function getRemediesInBook(
