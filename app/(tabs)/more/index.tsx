@@ -39,44 +39,44 @@ export default function MoreScreen() {
           icon="key-outline"
           title="Keynotes"
           subtitle="Boericke's key symptoms"
-          onPress={() => router.push('/(tabs)/more/keynotes')}
+          onPress={() => router.push('/(tabs)/more/keynotes' as any)}
         />
         <MenuItem
           icon="flask-outline"
           title="Tissue Salts"
           subtitle="12 Schussler Biochemic Salts"
-          onPress={() => router.push('/(tabs)/more/tissue-salts')}
+          onPress={() => router.push('/(tabs)/more/tissue-salts' as any)}
         />
         <MenuItem
           icon="flower-outline"
           title="Bach Flowers"
           subtitle="38 Bach Flower Remedies"
-          onPress={() => router.push('/(tabs)/more/bach-flowers')}
+          onPress={() => router.push('/(tabs)/more/bach-flowers' as any)}
         />
         <MenuItem
           icon="git-network-outline"
           title="Remedy Relationships"
           subtitle="Complementary, inimical, antidotes"
-          onPress={() => router.push('/(tabs)/more/relationships')}
+          onPress={() => router.push('/(tabs)/more/relationships' as any)}
         />
         <View style={styles.divider} />
         <MenuItem
           icon="folder-outline"
           title="Cases"
           subtitle="Patient case management"
-          onPress={() => router.push('/(tabs)/more/cases')}
+          onPress={() => router.push('/(tabs)/more/cases' as any)}
         />
         <MenuItem
           icon="bookmark-outline"
           title="Bookmarks"
           subtitle="Saved items"
-          onPress={() => router.push('/(tabs)/more/bookmarks')}
+          onPress={() => router.push('/(tabs)/more/bookmarks' as any)}
         />
         <MenuItem
           icon="settings-outline"
           title="Settings"
           subtitle="Theme, font size, preferences"
-          onPress={() => router.push('/(tabs)/more/settings')}
+          onPress={() => router.push('/(tabs)/more/settings' as any)}
         />
       </View>
     </>

@@ -113,7 +113,6 @@ export default function KeynotesScreen() {
             data={items}
             renderItem={renderItem}
             keyExtractor={(item) => item.id.toString()}
-            estimatedItemSize={90}
             contentContainerStyle={styles.listContent}
           />
         )}
