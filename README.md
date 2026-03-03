@@ -5,19 +5,22 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
 ## Features
 
 ### Materia Medica
+
 - Browse **1,356 remedies** across two classic texts
-  - Boericke's *Materia Medica with Repertory*
-  - Clarke's *Dictionary of Practical Materia Medica*
+  - Boericke's _Materia Medica with Repertory_
+  - Clarke's _Dictionary of Practical Materia Medica_
 - Collapsible sections (Mind, Head, Stomach, Modalities, etc.)
 - Full-text search across all MM content (FTS5)
 - Alphabet index for fast scrolling
 
 ### Kent's Repertory
+
 - Navigate chapters → rubrics → sub-rubrics
 - Graded remedy display (plain / italic / bold / bold-italic = grades 1–4)
 - Search rubrics by keyword
 
 ### Repertorisation
+
 - Create and manage repertorisation sessions
 - Add rubrics from the repertory with intensity (1–3) and eliminatory flag
 - Three scoring methods:
@@ -27,20 +30,22 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
 - Ranked results with score and symptom coverage
 
 ### More
-| Screen | Content |
-|---|---|
-| **Keynotes** | 1,376 Boericke keynote symptoms with FTS search |
-| **Tissue Salts** | 12 Schussler Biochemic Salts with indications |
-| **Bach Flowers** | 38 Dr. Bach remedies with group color coding |
-| **Cases** | Patient management — add patients, record cases |
-| **Bookmarks** | Saved items (deletable) |
-| **Settings** | Font size preference |
+
+| Screen           | Content                                         |
+| ---------------- | ----------------------------------------------- |
+| **Keynotes**     | 1,376 Boericke keynote symptoms with FTS search |
+| **Tissue Salts** | 12 Schussler Biochemic Salts with indications   |
+| **Bach Flowers** | 38 Dr. Bach remedies with group color coding    |
+| **Cases**        | Patient management — add patients, record cases |
+| **Bookmarks**    | Saved items (deletable)                         |
+| **Settings**     | Font size preference                            |
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 18+
 - [Expo Go](https://expo.dev/go) on your Android or iOS device, **or** an iOS/Android simulator
 
@@ -66,16 +71,16 @@ npm run ios       # iOS simulator / device
 
 ## Tech Stack
 
-| Layer | Choice |
-|---|---|
-| Framework | React Native 0.83 + Expo SDK 55 |
-| Routing | Expo Router (file-based) |
-| Database | expo-sqlite (dual DB: read-only reference + read-write user) |
-| Full-text search | SQLite FTS5 with porter tokenizer |
-| Lists | @shopify/flash-list |
-| Bottom sheet | @gorhom/bottom-sheet |
-| Icons | @expo/vector-icons (Ionicons) |
-| Language | TypeScript (strict, zero errors) |
+| Layer            | Choice                                                       |
+| ---------------- | ------------------------------------------------------------ |
+| Framework        | React Native 0.83 + Expo SDK 55                              |
+| Routing          | Expo Router (file-based)                                     |
+| Database         | expo-sqlite (dual DB: read-only reference + read-write user) |
+| Full-text search | SQLite FTS5 with porter tokenizer                            |
+| Lists            | @shopify/flash-list                                          |
+| Bottom sheet     | @gorhom/bottom-sheet                                         |
+| Icons            | @expo/vector-icons (Ionicons)                                |
+| Language         | TypeScript (strict, zero errors)                             |
 
 ---
 
@@ -84,6 +89,7 @@ npm run ios       # iOS simulator / device
 The app uses two SQLite databases:
 
 **`reference.db`** (read-only, bundled in `assets/databases/`)
+
 - 1,356 remedies
 - 1,698 materia medica entries (Boericke + Clarke)
 - 3,355 structured MM sections
@@ -93,6 +99,7 @@ The app uses two SQLite databases:
 - FTS5 indexes on MM content, keynotes, and rubric names
 
 **`user.db`** (read-write, created on first launch)
+
 - Repertorisation sessions + rubrics
 - Patients + cases + case symptoms + prescriptions + follow-ups
 - Bookmarks · Notes · User preferences
