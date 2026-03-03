@@ -6,18 +6,19 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
 
 ### Materia Medica
 
-- Browse **1,356 remedies** across two classic texts
+- Browse **2,809 remedies** across two classic texts
   - Boericke's _Materia Medica with Repertory_
   - Clarke's _Dictionary of Practical Materia Medica_
 - Collapsible sections (Mind, Head, Stomach, Modalities, etc.)
 - Full-text search across all MM content (FTS5)
 - Alphabet index for fast scrolling
 
-### Kent's Repertory
+### Repertory
 
+- **74,667 rubrics** across 41 chapters with **735,473 graded remedy entries**
 - Navigate chapters → rubrics → sub-rubrics
 - Graded remedy display (plain / italic / bold / bold-italic = grades 1–4)
-- Search rubrics by keyword
+- FTS5 search across all rubric names and paths
 
 ### Repertorisation
 
@@ -29,16 +30,23 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
   - **Kent's Eliminatory** — must-have rubrics first, then score
 - Ranked results with score and symptom coverage
 
+### Reckeweg
+
+- **89 Dr. Reckeweg complex remedies** (R1–R89) with indications, composition, and dosage
+- **840 ingredient entries** with potency data
+
 ### More
 
-| Screen           | Content                                         |
-| ---------------- | ----------------------------------------------- |
-| **Keynotes**     | 1,376 Boericke keynote symptoms with FTS search |
-| **Tissue Salts** | 12 Schussler Biochemic Salts with indications   |
-| **Bach Flowers** | 38 Dr. Bach remedies with group color coding    |
-| **Cases**        | Patient management — add patients, record cases |
-| **Bookmarks**    | Saved items (deletable)                         |
-| **Settings**     | Font size preference                            |
+| Screen                   | Content                                         |
+| ------------------------ | ----------------------------------------------- |
+| **Keynotes**             | 1,376 Boericke keynote symptoms with FTS search |
+| **Tissue Salts**         | 12 Schussler Biochemic Salts with indications   |
+| **Bach Flowers**         | 38 Dr. Bach remedies with group color coding    |
+| **Remedy Relationships** | 280 relationship entries (complementary, etc.)   |
+| **Clinical Tips**        | 707 clinical tip entries per remedy              |
+| **Cases**                | Patient management — add patients, record cases |
+| **Bookmarks**            | Saved items (deletable)                         |
+| **Settings**             | Font size preference                            |
 
 ---
 
@@ -90,11 +98,14 @@ The app uses two SQLite databases:
 
 **`reference.db`** (read-only, bundled in `assets/databases/`)
 
-- 1,356 remedies
+- 2,809 remedies
 - 1,698 materia medica entries (Boericke + Clarke)
 - 3,355 structured MM sections
 - 1,376 keynotes
-- Kent's Repertory (9 chapters, 49 rubric seed entries)
+- 74,667 repertory rubrics · 735,473 rubric-remedy grades (Repertorium Publicum)
+- 89 Reckeweg remedies · 840 ingredients
+- 280 remedy relationships
+- 707 clinical tips
 - 12 Tissue Salts · 38 Bach Flowers
 - FTS5 indexes on MM content, keynotes, and rubric names
 
@@ -116,12 +127,12 @@ homeostudy/
 │       ├── materia-medica/      MM browse + remedy detail
 │       ├── repertory/           Chapter list → rubric tree → rubric detail
 │       ├── repertorization/     Session list → session detail
-│       ├── reckeweg/            Placeholder (data pending)
+│       ├── reckeweg/            Reckeweg complex remedies
 │       └── more/
 │           ├── keynotes/
 │           ├── tissue-salts/
 │           ├── bach-flowers/
-│           ├── relationships/   Placeholder (data pending)
+│           ├── relationships/
 │           ├── cases/           Patient list → case list
 │           ├── bookmarks/
 │           └── settings/
@@ -144,19 +155,21 @@ homeostudy/
 
 ## Data Sources
 
-All reference data is sourced from public domain texts:
-
-- **Boericke's Materia Medica** — William Boericke (1927)
-- **Clarke's Dictionary of Practical Materia Medica** — John Henry Clarke (1902)
-- **Kent's Repertory** — James Tyler Kent (1897)
-- **Schussler Tissue Salts** — Wilhelm Heinrich Schüßler (1873)
-- **Bach Flower Remedies** — Edward Bach (1936)
+| Source                              | License                | Data                                 |
+| ----------------------------------- | ---------------------- | ------------------------------------ |
+| Boericke's Materia Medica (1927)    | Public domain          | 688 MM entries, keynotes             |
+| Clarke's Dictionary (1902)          | Public domain          | 1,010 MM entries                     |
+| Repertorium Publicum (oorep)        | GPL v3                 | 74,667 rubrics, 735,473 grades      |
+| Schussler Tissue Salts (1873)       | Public domain          | 12 tissue salts                      |
+| Bach Flower Remedies (1936)         | Public domain          | 38 flower remedies                   |
+| Reckeweg complex remedies           | Compiled/public refs   | 89 remedies, 840 ingredients         |
+| Clinical tips                       | Compiled from Boericke | 707 entries                          |
 
 ---
 
 ## What's Pending
 
-- **Kent's Repertory** — Only 49 seed rubrics. Full import (~65,000 rubrics) needed.
-- **Remedy Relationships** — Schema exists, data parsing in progress.
-- **Reckeweg R1-R99** — Schema exists, product data needed.
+- **Reckeweg Tab UI** — Data is imported, browsing UI needs building.
+- **Remedy Relationships UI** — Data imported, browsing screen needs building.
+- **Clinical Tips screen** — Data imported, screen needs building.
 - **Dark mode** — Color scheme detection is wired, component theming pending.
