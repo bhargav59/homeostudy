@@ -4,6 +4,9 @@ const path = require("path");
 
 const config = getDefaultConfig(__dirname);
 
+// Add .db to asset extensions so Metro bundles SQLite database files
+config.resolver.assetExts.push("db");
+
 // Redirect all .wasm imports to an empty stub.
 // expo-sqlite's web worker imports wa-sqlite.wasm which Metro cannot process.
 const wasmStub = path.resolve(__dirname, "wasm-stub.js");

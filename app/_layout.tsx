@@ -48,7 +48,6 @@ function RootLayoutNav() {
         <FontSizeProvider>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="search" options={{ presentation: 'modal', title: 'Search' }} />
             <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
           </Stack>
         </FontSizeProvider>

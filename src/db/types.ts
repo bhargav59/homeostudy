@@ -245,7 +245,10 @@ export interface Note {
   id: number;
   target_type: string;
   target_id: number;
+  title: string | null;
   note_text: string;
+  category: string | null;
+  pinned: number;
   created_at: string;
   updated_at: string;
 }

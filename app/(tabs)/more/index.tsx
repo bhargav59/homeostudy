@@ -73,6 +73,12 @@ export default function MoreScreen() {
           onPress={() => router.push('/(tabs)/more/cases' as any)}
         />
         <MenuItem
+          icon="document-text-outline"
+          title="Notes"
+          subtitle="Study notes and observations"
+          onPress={() => router.push('/(tabs)/more/notes' as any)}
+        />
+        <MenuItem
           icon="bookmark-outline"
           title="Bookmarks"
           subtitle="Saved items"
