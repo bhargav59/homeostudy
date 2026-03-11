@@ -38,6 +38,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b9944058-b47f-4d95-a393-c49a9c7fb84a"
+      }
+    },
+    "owner": "bhargav.sah"
   }
 }
