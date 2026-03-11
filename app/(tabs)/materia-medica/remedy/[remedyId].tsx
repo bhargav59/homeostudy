@@ -9,7 +9,7 @@ import {
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { colors } from '@/src/theme/colors';
 import { useRemedy } from '@/src/hooks/useRemedies';
-import { useRemedySections } from '@/src/hooks/useMateriaMedica';
+import { useRemedySections, useMMEntriesForRemedy } from '@/src/hooks/useMateriaMedica';
 import { useFontSize } from '@/src/hooks/useFontSize';
 import type { MMSection } from '@/src/db/types';
 
@@ -43,9 +43,10 @@ export default function RemedyDetailScreen() {
     BOERICKE_BOOK_ID,
     id
   );
+  const { entries, loading: entriesLoading } = useMMEntriesForRemedy(id);
   const { fontSize, lineHeight } = useFontSize();
 
-  const loading = remedyLoading || sectionsLoading;
+  const loading = remedyLoading || sectionsLoading || entriesLoading;
 
   if (loading) {
     return (
@@ -98,6 +99,21 @@ export default function RemedyDetailScreen() {
             <SectionCard
               key={section.id}
               section={section}
+              fontSize={fontSize}
+              lineHeight={lineHeight}
+            />
+          ))
+        ) : entries.length > 0 ? (
+          entries.map((entry) => (
+            <SectionCard
+              key={entry.id}
+              section={{
+                id: entry.id,
+                entry_id: entry.id,
+                section_name: entry.book_title,
+                content: entry.content,
+                sort_order: 0,
+              }}
               fontSize={fontSize}
               lineHeight={lineHeight}
             />
