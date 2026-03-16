@@ -1,16 +1,17 @@
 # HomeoStudy
 
-A mobile reference app for homeopathic practitioners and students. Built with React Native + Expo.
+A comprehensive mobile reference app for homeopathic practitioners and students. Built with React Native + Expo.
 
 ## Features
 
 ### Materia Medica
 
-- Browse **2,809 remedies** across two classic texts
-  - Boericke's _Materia Medica with Repertory_
-  - Clarke's _Dictionary of Practical Materia Medica_
-- Collapsible sections (Mind, Head, Stomach, Modalities, etc.)
-- Full-text search across all MM content (FTS5)
+- Browse **2,815 remedies** across three classic texts
+  - Boericke's _Materia Medica with Repertory_ (688 entries with structured sections)
+  - Clarke's _Dictionary of Practical Materia Medica_ (1,010 entries)
+  - Allen's _Keynotes_ (3 entries)
+- Collapsible sections (Mind, Head, Stomach, Modalities, etc.) for Boericke; raw content fallback for Clarke
+- Full-text search across all MM content (FTS5) — dual search mode: name + content
 - Alphabet index for fast scrolling
 
 ### Repertory
@@ -34,19 +35,21 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
 
 - **89 Dr. Reckeweg complex remedies** (R1–R89) with indications, composition, and dosage
 - **840 ingredient entries** with potency data
+- Search + detail screens
 
 ### More
 
-| Screen                   | Content                                         |
-| ------------------------ | ----------------------------------------------- |
-| **Keynotes**             | 1,376 Boericke keynote symptoms with FTS search |
-| **Tissue Salts**         | 12 Schussler Biochemic Salts with indications   |
-| **Bach Flowers**         | 38 Dr. Bach remedies with group color coding    |
-| **Remedy Relationships** | 280 relationship entries (complementary, etc.)   |
-| **Clinical Tips**        | 707 clinical tip entries per remedy              |
-| **Cases**                | Patient management — add patients, record cases |
-| **Bookmarks**            | Saved items (deletable)                         |
-| **Settings**             | Font size preference                            |
+| Screen                   | Content                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| **Keynotes**             | 1,619 keynote symptoms with FTS search                       |
+| **Tissue Salts**         | 12 Schussler Biochemic Salts with indications                |
+| **Bach Flowers**         | 38 Dr. Bach remedies with group color coding                 |
+| **Remedy Relationships** | 1,812 relationship entries (complementary, antidotes, etc.)  |
+| **Clinical Tips**        | 700 clinical tip entries per remedy                          |
+| **Cases**                | Patient management — add patients, record cases, prescriptions, follow-ups |
+| **Notes**                | User notes with categories, pinning, create/edit/delete      |
+| **Bookmarks**            | Saved items (deletable)                                      |
+| **Settings**             | Font size preference (small / medium / large)                |
 
 ---
 
@@ -55,7 +58,7 @@ A mobile reference app for homeopathic practitioners and students. Built with Re
 ### Prerequisites
 
 - Node.js 18+
-- [Expo Go](https://expo.dev/go) on your Android or iOS device, **or** an iOS/Android simulator
+- [Expo Go](https://expo.dev/go) on your Android or iOS device, **or** an Android/iOS emulator
 
 ### Install and run
 
@@ -75,20 +78,29 @@ npm run android   # Android emulator / device
 npm run ios       # iOS simulator / device
 ```
 
+### Build APK (Android)
+
+```bash
+npm install -g eas-cli
+eas build --platform android --profile preview --non-interactive
+```
+
+This builds a standalone APK via Expo's cloud service. See [EAS Build docs](https://docs.expo.dev/build/introduction/) for details.
+
 ---
 
 ## Tech Stack
 
-| Layer            | Choice                                                       |
-| ---------------- | ------------------------------------------------------------ |
-| Framework        | React Native 0.83 + Expo SDK 55                              |
-| Routing          | Expo Router (file-based)                                     |
-| Database         | expo-sqlite (dual DB: read-only reference + read-write user) |
-| Full-text search | SQLite FTS5 with porter tokenizer                            |
-| Lists            | @shopify/flash-list                                          |
-| Bottom sheet     | @gorhom/bottom-sheet                                         |
-| Icons            | @expo/vector-icons (Ionicons)                                |
-| Language         | TypeScript (strict, zero errors)                             |
+| Layer            | Choice                                                        |
+| ---------------- | ------------------------------------------------------------- |
+| Framework        | React Native 0.81 + Expo SDK 54                               |
+| Routing          | Expo Router (file-based, typed routes)                        |
+| Database         | expo-sqlite (dual DB: read-only reference + read-write user)  |
+| Full-text search | SQLite FTS5 with porter tokenizer                             |
+| Lists            | @shopify/flash-list                                           |
+| Bottom sheet     | @gorhom/bottom-sheet                                          |
+| Icons            | @expo/vector-icons (Ionicons)                                 |
+| Language         | TypeScript (strict, zero errors)                              |
 
 ---
 
@@ -96,16 +108,16 @@ npm run ios       # iOS simulator / device
 
 The app uses two SQLite databases:
 
-**`reference.db`** (read-only, bundled in `assets/databases/`)
+**`reference.db`** (~73 MB, read-only, bundled in `assets/databases/`)
 
-- 2,809 remedies
-- 1,698 materia medica entries (Boericke + Clarke)
-- 3,355 structured MM sections
-- 1,376 keynotes
+- 2,815 remedies
+- 1,701 materia medica entries (Boericke + Clarke + Allen)
+- 3,377 structured MM sections
+- 1,619 keynotes
 - 74,667 repertory rubrics · 735,473 rubric-remedy grades (Repertorium Publicum)
 - 89 Reckeweg remedies · 840 ingredients
-- 280 remedy relationships
-- 707 clinical tips
+- 1,812 remedy relationships
+- 700 clinical tips
 - 12 Tissue Salts · 38 Bach Flowers
 - FTS5 indexes on MM content, keynotes, and rubric names
 
@@ -113,7 +125,7 @@ The app uses two SQLite databases:
 
 - Repertorisation sessions + rubrics
 - Patients + cases + case symptoms + prescriptions + follow-ups
-- Bookmarks · Notes · User preferences
+- Bookmarks · Notes · Search history · User preferences
 
 ---
 
@@ -133,19 +145,24 @@ homeostudy/
 │           ├── tissue-salts/
 │           ├── bach-flowers/
 │           ├── relationships/
-│           ├── cases/           Patient list → case list
+│           ├── clinical-tips/
+│           ├── cases/           Patient list → case detail
+│           ├── notes/
 │           ├── bookmarks/
 │           └── settings/
 ├── src/
 │   ├── db/
 │   │   ├── types.ts             All TypeScript interfaces
-│   │   ├── providers.tsx        Dual SQLite provider + hooks
+│   │   ├── providers.tsx        Manual dual DB provider + hooks
 │   │   ├── reference/           Query functions for reference.db
 │   │   └── user/                Query functions for user.db
 │   ├── hooks/                   React hooks (data + UI)
 │   ├── utils/                   Repertorisation scoring engine
 │   ├── components/              Shared UI components
 │   └── theme/                   Colors, typography, spacing
+├── scripts/
+│   ├── build-reference-db.ts    Build reference.db from seed data
+│   └── import-json-data.ts      Import enrichment data from JSON
 └── assets/
     └── databases/
         └── reference.db         Pre-populated reference database
@@ -155,21 +172,20 @@ homeostudy/
 
 ## Data Sources
 
-| Source                              | License                | Data                                 |
-| ----------------------------------- | ---------------------- | ------------------------------------ |
-| Boericke's Materia Medica (1927)    | Public domain          | 688 MM entries, keynotes             |
-| Clarke's Dictionary (1902)          | Public domain          | 1,010 MM entries                     |
-| Repertorium Publicum (oorep)        | GPL v3                 | 74,667 rubrics, 735,473 grades      |
-| Schussler Tissue Salts (1873)       | Public domain          | 12 tissue salts                      |
-| Bach Flower Remedies (1936)         | Public domain          | 38 flower remedies                   |
-| Reckeweg complex remedies           | Compiled/public refs   | 89 remedies, 840 ingredients         |
-| Clinical tips                       | Compiled from Boericke | 707 entries                          |
+| Source                           | License                      | Data                           |
+| -------------------------------- | ---------------------------- | ------------------------------ |
+| Boericke's Materia Medica (1927) | Public domain                | 688 MM entries, keynotes       |
+| Clarke's Dictionary (1902)       | Public domain                | 1,010 MM entries               |
+| Allen's Keynotes                 | Public domain                | 3 MM entries, 243 keynotes     |
+| Repertorium Publicum (oorep)     | GPL v3                       | 74,667 rubrics, 735,473 grades |
+| Schussler Tissue Salts (1873)    | Public domain                | 12 tissue salts                |
+| Bach Flower Remedies (1936)      | Public domain                | 38 flower remedies             |
+| Reckeweg complex remedies        | Compiled from public sources | 89 remedies, 840 ingredients   |
+| Clinical tips                    | Compiled from Boericke       | 700 entries                    |
+| Remedy relationships             | Compiled from multiple MM    | 1,812 relationship pairs       |
 
 ---
 
-## What's Pending
+## License
 
-- **Reckeweg Tab UI** — Data is imported, browsing UI needs building.
-- **Remedy Relationships UI** — Data imported, browsing screen needs building.
-- **Clinical Tips screen** — Data imported, screen needs building.
-- **Dark mode** — Color scheme detection is wired, component theming pending.
+This project uses data from public domain sources and the GPL-licensed Repertorium Publicum.
