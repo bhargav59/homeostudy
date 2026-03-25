@@ -177,6 +177,19 @@ export interface Case {
   observations: string | null;
   analysis: string | null;
   status: string;
+  // Physical Generals
+  thermal: string | null;
+  thirst: string | null;
+  appetite: string | null;
+  sleep_pattern: string | null;
+  perspiration: string | null;
+  desires: string | null;
+  aversions: string | null;
+  // Mental/Emotional
+  mental_state: string | null;
+  fears: string | null;
+  mood: string | null;
+  // Timestamps
   created_at: string;
   updated_at: string;
 }

@@ -219,6 +219,42 @@ async function initUserDb(setStatus: (s: string) => void): Promise<SQLiteDatabas
     await db.execAsync('ALTER TABLE notes ADD COLUMN pinned INTEGER DEFAULT 0');
   }
 
+  // Migration: add physical generals and mental state columns to cases
+  const caseCols = await db.getAllAsync<{ name: string }>('PRAGMA table_info(cases)');
+  const caseColNames = caseCols.map((c) => c.name);
+  // Physical Generals
+  if (!caseColNames.includes('thermal')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN thermal TEXT');
+  }
+  if (!caseColNames.includes('thirst')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN thirst TEXT');
+  }
+  if (!caseColNames.includes('appetite')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN appetite TEXT');
+  }
+  if (!caseColNames.includes('sleep_pattern')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN sleep_pattern TEXT');
+  }
+  if (!caseColNames.includes('perspiration')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN perspiration TEXT');
+  }
+  if (!caseColNames.includes('desires')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN desires TEXT');
+  }
+  if (!caseColNames.includes('aversions')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN aversions TEXT');
+  }
+  // Mental/Emotional
+  if (!caseColNames.includes('mental_state')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN mental_state TEXT');
+  }
+  if (!caseColNames.includes('fears')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN fears TEXT');
+  }
+  if (!caseColNames.includes('mood')) {
+    await db.execAsync('ALTER TABLE cases ADD COLUMN mood TEXT');
+  }
+
   console.log('[DB] User DB migration complete');
   return db;
 }
